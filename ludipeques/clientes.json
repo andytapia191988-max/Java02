@@ -1,0 +1,82 @@
+[
+    {
+        "idCliente": 1,
+        "cedula": "0000000001",
+        "nombre": "Maria Andrade",
+        "telefono": "0900000001",
+        "email": "maria@example.com",
+        "direccion": "Quito Norte"
+    },
+    {
+        "idCliente": 2,
+        "cedula": "0000000002",
+        "nombre": "Carlos Mendoza",
+        "telefono": "0900000002",
+        "email": "carlos@example.com",
+        "direccion": "Quito Sur"
+    },
+    {
+        "idCliente": 3,
+        "cedula": "0000000003",
+        "nombre": "Ana Torres",
+        "telefono": "0900000003",
+        "email": "ana@example.com",
+        "direccion": "Valle de los Chillos"
+    },
+    {
+        "idCliente": 4,
+        "cedula": "0000000004",
+        "nombre": "Luis Herrera",
+        "telefono": "0900000004",
+        "email": "luis@example.com",
+        "direccion": "Cumbaya"
+    },
+    {
+        "idCliente": 5,
+        "cedula": "0000000005",
+        "nombre": "Daniela Castro",
+        "telefono": "0900000005",
+        "email": "daniela@example.com",
+        "direccion": "Tumbaco"
+    },
+    {
+        "idCliente": 6,
+        "cedula": "0000000006",
+        "nombre": "Pedro Morales",
+        "telefono": "0900000006",
+        "email": "pedro@example.com",
+        "direccion": "Sangolqui"
+    },
+    {
+        "idCliente": 7,
+        "cedula": "0000000007",
+        "nombre": "Gabriela Ruiz",
+        "telefono": "0900000007",
+        "email": "gabriela@example.com",
+        "direccion": "Calderon"
+    },
+    {
+        "idCliente": 8,
+        "cedula": "0000000008",
+        "nombre": "Miguel Romero",
+        "telefono": "0900000008",
+        "email": "miguel@example.com",
+        "direccion": "Carapungo"
+    },
+    {
+        "idCliente": 9,
+        "cedula": "0000000009",
+        "nombre": "Andrea Jimenez",
+        "telefono": "0900000009",
+        "email": "andrea@example.com",
+        "direccion": "Conocoto"
+    },
+    {
+        "idCliente": 10,
+        "cedula": "0000000010",
+        "nombre": "Jorge Salazar",
+        "telefono": "0900000010",
+        "email": "jorge@example.com",
+        "direccion": "Cayambe"
+    }
+]

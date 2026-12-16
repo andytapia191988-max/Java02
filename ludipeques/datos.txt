@@ -1,0 +1,5 @@
+Piscina cuadrada;1.5 m por lado;199.00;5
+Piscina redonda;1.40 m de diametro;199.00;5
+Piscina esquinera;1.5 m de perimetro;199.00;5
+Guaguapiscina;1 m x 1 m;99.00;5
+Megapiscina;1.50 m x 2 m;299.00;5
