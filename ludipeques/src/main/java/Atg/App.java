@@ -8,6 +8,8 @@ import java.util.function.Consumer;
 
 import Atg.aplicacion.ProductoServicio;
 import Atg.aplicacion.ClienteServicio;
+import Atg.dominio.Producto;
+import Atg.dominio.Cliente;
 
 import Atg.infraestructura.ProductoRepositorioFabrica;
 import Atg.infraestructura.ClienteRepositorioFabrica;
@@ -16,6 +18,7 @@ import Atg.presentacion.ProductoConsola;
 import Atg.presentacion.ClienteConsola;
 import Atg.presentacion.ProductoVentana;
 import Atg.presentacion.ClienteVentana;
+import Atg.presentacion.VentanaGestion;
 
 public class App {
 
@@ -25,8 +28,17 @@ public class App {
         // Validacion de argumentos
         if (args.length < 1 || args.length > 2) {
             throw new IllegalArgumentException(
-                "Ingrese el archivo y el canal de salida opcional"
+                "Ingrese el archivo y el canal de salida, o GESTION TXT/JSON"
             );
+        }
+
+        // Ventana integrada de productos y clientes.
+        if (args[0].equalsIgnoreCase("GESTION")) {
+            String formato = args.length == 2
+                ? args[1].toUpperCase(Locale.ROOT)
+                : "JSON";
+            iniciarGestion(formato);
+            return;
         }
 
         // Identificacion del archivo
@@ -55,7 +67,8 @@ public class App {
             : "CONSOLA";
 
         if (!canalSalida.equals("CONSOLA") &&
-            !canalSalida.equals("VENTANA")) {
+            !canalSalida.equals("VENTANA") &&
+            !canalSalida.equals("FORMULARIO")) {
 
             throw new IllegalArgumentException(
                 "Canal de salida no contemplado: " + canalSalida
@@ -73,8 +86,15 @@ public class App {
                     )
                 );
 
+                List<Producto> productos = servicio.getAll();
+
+                if (canalSalida.equals("FORMULARIO")) {
+                    new VentanaGestion().mostrarProductos(productos);
+                    return;
+                }
+
                 mostrar(
-                    servicio.getAll(),
+                    productos,
                     canalSalida,
                     new ProductoConsola()::show,
                     new ProductoVentana(
@@ -91,8 +111,15 @@ public class App {
                     )
                 );
 
+                List<Cliente> clientes = servicio.getAll();
+
+                if (canalSalida.equals("FORMULARIO")) {
+                    new VentanaGestion().mostrarClientes(clientes);
+                    return;
+                }
+
                 mostrar(
-                    servicio.getAll(),
+                    clientes,
                     canalSalida,
                     new ClienteConsola()::show,
                     new ClienteVentana(
@@ -105,6 +132,20 @@ public class App {
                 "Entidad no contemplada: " + entidad
             );
         }
+    }
+
+    private static void iniciarGestion(String formato) throws Exception {
+        if (!formato.equals("TXT") && !formato.equals("JSON")) {
+            throw new IllegalArgumentException("Formato de datos no permitido: " + formato);
+        }
+
+        String extension = formato.toLowerCase(Locale.ROOT);
+        ProductoServicio productos = new ProductoServicio(
+            ProductoRepositorioFabrica.crear("datos." + extension, formato));
+        ClienteServicio clientes = new ClienteServicio(
+            ClienteRepositorioFabrica.crear("clientes." + extension, formato));
+
+        new VentanaGestion().mostrar(productos.getAll(), clientes.getAll());
     }
 
     // Metodo reutilizable de presentacion
