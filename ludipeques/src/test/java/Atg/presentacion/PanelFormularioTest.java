@@ -1,6 +1,10 @@
 package Atg.presentacion;
 
-import Atg.aplicacion.RegistroTemporal;
+import Atg.aplicacion.RegistroGestion;
+import Atg.infraestructura.ProductoRepositorioTXT;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.jupiter.api.io.TempDir;
 import Atg.dominio.Producto;
 
 import java.awt.Component;
@@ -14,6 +18,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class PanelFormularioTest {
 
+    @TempDir
+    Path temporal;
+
     private <T extends Component> List<T> buscar(Component componente, Class<T> tipo) {
         List<T> lista = new ArrayList<>();
         if (tipo.isInstance(componente)) lista.add(tipo.cast(componente));
@@ -25,11 +32,11 @@ class PanelFormularioTest {
 
     @Test
     void formularioMuestraDatosYAgregaUnRegistro() throws Exception {
+        Path archivo = temporal.resolve("datos.txt");
+        Files.writeString(archivo, "Piscina;Detalle;10.00;3");
+        var repo = new ProductoRepositorioTXT(archivo.toString());
+        RegistroGestion<Producto> registro = new RegistroGestion<>(repo, Producto::getIdProducto);
         SwingUtilities.invokeAndWait(() -> {
-            RegistroTemporal<Producto> registro = new RegistroTemporal<>(
-                List.of(new Producto(1, "Piscina", "Detalle", BigDecimal.TEN, 3)),
-                Producto::getIdProducto);
-
             var panel = new PanelFormulario<>("producto",
                 new String[] {"ID", "Nombre", "Descripcion", "Precio", "Cantidad"},
                 registro,
@@ -57,5 +64,7 @@ class PanelFormularioTest {
             assertEquals(2, tabla.getRowCount());
             assertEquals("Viga", registro.consultar(2).orElseThrow().getNombre());
         });
+        assertEquals(2, repo.getAll().size());
+        assertEquals("Viga", repo.getAll().get(1).getNombre());
     }
 }

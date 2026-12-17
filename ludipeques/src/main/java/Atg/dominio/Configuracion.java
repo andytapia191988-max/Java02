@@ -2,23 +2,25 @@ package Atg.dominio;
 
 public class Configuracion {
 
-    // Atributos
-    private String nombreArchivo;
-    private String tipoArchivo;
+    private final String nombreArchivo;
+    private final String tipoArchivo;
+    private final String canalSalida;
 
-    // Constructor
-    public Configuracion(String nombreArchivo, String tipoArchivo){
-
+    public Configuracion(String nombreArchivo, String tipoArchivo, String canalSalida) {
         this.nombreArchivo = nombreArchivo;
         this.tipoArchivo = tipoArchivo;
+        this.canalSalida = canalSalida;
     }
 
-    // Metodos
-    public String getNombreArchivo(){
+    public String getNombreArchivo() {
         return nombreArchivo;
     }
 
-    public String getTipoArchivo(){
+    public String getTipoArchivo() {
         return tipoArchivo;
+    }
+
+    public String getCanalSalida() {
+        return canalSalida;
     }
 }

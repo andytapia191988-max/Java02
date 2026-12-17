@@ -44,13 +44,15 @@ public class ProductoRepositorioJSON implements ProductoRepositorio {
 
             JsonObject fila = elemento.getAsJsonObject();
 
+            int id = fila.has("idProducto")
+                ? fila.get("idProducto").getAsInt() : contador;
             String nombre = fila.get("nombre").getAsString();
             String descripcion = fila.get("descripcion").getAsString();
             BigDecimal precio = fila.get("precio").getAsBigDecimal();
             int cantidad = fila.get("cantidad").getAsInt();
 
             Producto producto = new Producto(
-                contador,
+                id,
                 nombre,
                 descripcion,
                 precio,
@@ -61,5 +63,10 @@ public class ProductoRepositorioJSON implements ProductoRepositorio {
         }
 
         return lista;
+    }
+
+    @Override
+    public void guardarTodos(List<Producto> registros) throws Exception {
+        ArchivoDatos.guardarJSON(nombreArchivo, registros);
     }
 }

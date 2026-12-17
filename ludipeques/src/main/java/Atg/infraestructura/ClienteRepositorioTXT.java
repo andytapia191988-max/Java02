@@ -29,7 +29,11 @@ public class ClienteRepositorioTXT implements ClienteRepositorio {
 
         for (String fila : contenido) {
 
+            if (fila.isBlank()) continue;
             String[] campos = fila.split(";", -1);
+            if (campos.length != 6) {
+                throw new IllegalArgumentException("Fila de cliente no valida.");
+            }
 
             Cliente cliente = new Cliente(
                 Integer.parseInt(campos[0]),
@@ -44,5 +48,18 @@ public class ClienteRepositorioTXT implements ClienteRepositorio {
         }
 
         return lista;
+    }
+
+    @Override
+    public void guardarTodos(List<Cliente> registros) throws Exception {
+        List<String> filas = new ArrayList<>();
+        for (Cliente cliente : registros) {
+            filas.add(ArchivoDatos.filaTXT(
+                String.valueOf(cliente.getIdCliente()), cliente.getCedula(),
+                cliente.getNombre(), cliente.getTelefono(), cliente.getEmail(),
+                cliente.getDireccion()
+            ));
+        }
+        ArchivoDatos.guardarTXT(nombreArchivo, filas);
     }
 }

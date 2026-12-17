@@ -8,7 +8,7 @@
 
 ## Descripción
 
-Aplicación académica en Java para consultar y presentar productos y clientes desde archivos TXT y JSON, mediante consola o ventanas de Java Swing. Incluye una ventana de gestión con formularios y operaciones de registro durante la sesión. Los datos de clientes son ficticios.
+Aplicación académica en Java para consultar y presentar productos y clientes desde archivos TXT y JSON, mediante consola o ventanas de Java Swing. Incluye una ventana de gestión con formularios y operaciones de registro persistentes en el archivo elegido. Los datos de clientes son ficticios.
 
 ## Requisitos
 
@@ -25,7 +25,7 @@ El código fuente está en [`ludipeques/src/main/java/Atg`](ludipeques/src/main/
 | --- | --- |
 | `App.java` | Punto de entrada, validación de argumentos y coordinación de entidades y canales de salida. |
 | `dominio` | Entidades Producto y Cliente, atributos, constructores y getters; clase Configuracion. |
-| `aplicacion` | Servicios que delegan la obtención de datos a los repositorios y RegistroTemporal para las operaciones de la sesión. |
+| `aplicacion` | Servicios que delegan la obtención de datos a los repositorios y RegistroGestion para consultar y escribir mediante repositorios. |
 | `infraestructura` | Interfaces de repositorio, implementaciones TXT/JSON y fábricas de repositorios. |
 | `presentacion` | Consolas, ventanas Swing y formularios; `VentanaTabla` comparte las tablas de consulta y `PanelFormulario` comparte campos y botones de gestión. |
 
@@ -85,7 +85,24 @@ mvn -q exec:java -Dexec.args="datos.json FORMULARIO"
 mvn -q exec:java -Dexec.args="clientes.json FORMULARIO"
 ```
 
-Los canales anteriores CONSOLA y VENTANA conservan su comportamiento. Los cambios de los formularios se mantienen **solo mientras la aplicación está abierta**: los archivos originales no se sobrescriben. Al volver a iniciar se recupera la información original del archivo seleccionado. Las tablas muestran los datos de la sesión y se actualizan tras cada acción.
+Los canales anteriores CONSOLA y VENTANA conservan su comportamiento. Grabar crea o actualiza un registro y Borrar elimina el ID seleccionado con confirmación. El repositorio escribe **solo el archivo TXT o JSON seleccionado**, y la tabla se actualiza después de guardar correctamente. Al volver a abrir ese mismo formato se conservan los cambios. No se sincronizan TXT y JSON. Los productos existentes se leen con el formato anterior; al guardar, el ID explícito se incorpora al archivo, para conservar los identificadores después de borrar filas.
+
+### Configuración opcional
+
+```json
+{
+    "tipoArchivo": "JSON",
+    "canalSalida": "FORMULARIO"
+}
+```
+
+Ejecutar el proyecto integrado con el archivo de configuración:
+
+```sh
+mvn -q exec:java -Dexec.args="--config config.json"
+```
+
+El parámetro es opcional: también se puede utilizar `GESTION JSON` sin configuración. Si se añade `"nombreArchivo": "datos.json"`, solo se trabaja con Productos; para Clientes, utilizar `clientes.json`. Se puede cambiar `canalSalida` a `CONSOLA` o `VENTANA`. La salida HTML se incorporará más adelante sin cambiar el formato de datos.
 
 ### Pruebas
 
@@ -93,10 +110,10 @@ Los canales anteriores CONSOLA y VENTANA conservan su comportamiento. Los cambio
 mvn clean test
 ```
 
-Las pruebas cubren la carga TXT/JSON, consulta, registro, actualización, borrado, validación de campos y acciones básicas de la interfaz en modo sin pantalla.
+Las pruebas cubren la carga TXT/JSON, persistencia de registro, actualización y borrado, estabilidad de IDs, errores de escritura, configuración opcional y acciones básicas de Swing en modo sin pantalla. Las escrituras de prueba usan copias temporales.
 
 ## Alcance actual
 
-La aplicación permite consultas desde TXT/JSON y gestión temporal de productos y clientes con Swing. La persistencia de cambios, los formularios de otras entidades, la presentación HTML, la integración de configuración externa y una base de datos quedan fuera de esta etapa.
+La aplicación permite consultas desde TXT/JSON y gestión de productos y clientes con Swing, escritura en el archivo elegido y configuración opcional del canal de salida. La presentación HTML y la base de datos se abordarán en otra etapa.
 
 Los archivos compilados, las dependencias JAR locales y la carpeta `target/` se excluyen mediante `.gitignore`.

@@ -1,17 +1,13 @@
 package Atg.presentacion;
 
-import Atg.aplicacion.RegistroTemporal;
+import Atg.aplicacion.RegistroGestion;
 import Atg.dominio.Cliente;
 
-import java.util.List;
 import javax.swing.JPanel;
 
 public class ClienteFormulario {
 
-    public JPanel crear(List<Cliente> clientes) {
-        RegistroTemporal<Cliente> registro =
-            new RegistroTemporal<>(clientes, Cliente::getIdCliente);
-
+    public JPanel crear(RegistroGestion<Cliente> registro) {
         String[] columnas = {"ID", "Cedula", "Nombre", "Telefono", "Email", "Direccion"};
 
         return new PanelFormulario<>("cliente", columnas, registro,

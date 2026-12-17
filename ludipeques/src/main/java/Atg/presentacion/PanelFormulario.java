@@ -1,6 +1,6 @@
 package Atg.presentacion;
 
-import Atg.aplicacion.RegistroTemporal;
+import Atg.aplicacion.RegistroGestion;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -15,11 +15,11 @@ import javax.swing.table.DefaultTableModel;
 
 /**
  * Presentacion reutilizable: campos, acciones y tabla.
- * La logica de consulta y cambios pertenece a RegistroTemporal.
+ * La logica de consulta y cambios pertenece a RegistroGestion.
  */
 public class PanelFormulario<T> extends JPanel {
 
-    private final RegistroTemporal<T> registro;
+    private final RegistroGestion<T> registro;
     private final Function<String[], T> construir;
     private final Function<T, Object[]> convertir;
     private final JTextField[] campos;
@@ -28,7 +28,7 @@ public class PanelFormulario<T> extends JPanel {
     private final JLabel estado = new JLabel();
 
     public PanelFormulario(
-            String titulo, String[] columnas, RegistroTemporal<T> registro,
+            String titulo, String[] columnas, RegistroGestion<T> registro,
             Function<String[], T> construir, Function<T, Object[]> convertir) {
 
         this.registro = registro;
@@ -128,7 +128,7 @@ public class PanelFormulario<T> extends JPanel {
         boton.addActionListener(evento -> {
             try {
                 accion.run();
-            } catch (IllegalArgumentException | ArithmeticException error) {
+            } catch (IllegalArgumentException | IllegalStateException | ArithmeticException error) {
                 JOptionPane.showMessageDialog(this, error.getMessage(),
                     "Revisar datos", JOptionPane.WARNING_MESSAGE);
             }
@@ -196,7 +196,7 @@ public class PanelFormulario<T> extends JPanel {
         actualizarTabla();
         seleccionarId(id);
         llenarCampos(elemento);
-        informar(existe ? "Registro actualizado" : "Registro agregado");
+        informar(existe ? "Registro actualizado y guardado" : "Registro agregado y guardado");
     }
 
     private void borrar() {
@@ -213,7 +213,7 @@ public class PanelFormulario<T> extends JPanel {
         registro.borrar(id);
         actualizarTabla();
         nuevo();
-        informar("Registro eliminado");
+        informar("Registro eliminado del archivo");
     }
 
     private void seleccionarId(int id) {
@@ -229,6 +229,6 @@ public class PanelFormulario<T> extends JPanel {
 
     private void informar(String mensaje) {
         estado.setText(mensaje + " | Total: " + registro.getAll().size()
-            + " | Cambios en memoria");
+            + " | Archivo de datos");
     }
 }

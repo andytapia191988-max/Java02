@@ -32,17 +32,23 @@ public class ProductoRepositorioTXT implements ProductoRepositorio {
 
         for (String fila : contenido) {
 
+            if (fila.isBlank()) continue;
             contador++;
 
-            String[] campos = fila.split(";");
-
-            String nombre = campos[0];
-            String descripcion = campos[1];
-            BigDecimal precio = new BigDecimal(campos[2]);
-            int cantidad = Integer.parseInt(campos[3]);
+            String[] campos = fila.split(";", -1);
+            // Formato anterior: cuatro campos; formato nuevo: ID y cuatro campos.
+            if (campos.length != 4 && campos.length != 5) {
+                throw new IllegalArgumentException("Fila de producto no valida: " + contador);
+            }
+            int inicio = campos.length == 5 ? 1 : 0;
+            int id = inicio == 1 ? Integer.parseInt(campos[0]) : contador;
+            String nombre = campos[inicio];
+            String descripcion = campos[inicio + 1];
+            BigDecimal precio = new BigDecimal(campos[inicio + 2]);
+            int cantidad = Integer.parseInt(campos[inicio + 3]);
 
             Producto producto = new Producto(
-                contador,
+                id,
                 nombre,
                 descripcion,
                 precio,
@@ -53,5 +59,18 @@ public class ProductoRepositorioTXT implements ProductoRepositorio {
         }
 
         return lista;
+    }
+
+    @Override
+    public void guardarTodos(List<Producto> registros) throws Exception {
+        List<String> filas = new ArrayList<>();
+        for (Producto producto : registros) {
+            filas.add(ArchivoDatos.filaTXT(
+                String.valueOf(producto.getIdProducto()), producto.getNombre(),
+                producto.getDescripcion(), producto.getPrecio().toPlainString(),
+                String.valueOf(producto.getCantidad())
+            ));
+        }
+        ArchivoDatos.guardarTXT(nombreArchivo, filas);
     }
 }

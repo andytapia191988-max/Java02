@@ -20,4 +20,8 @@ public class ProductoServicio {
 
         return repositorio.getAll();
     }
+
+    public RegistroGestion<Producto> gestionar() throws Exception {
+        return new RegistroGestion<>(repositorio, Producto::getIdProducto);
+    }
 }

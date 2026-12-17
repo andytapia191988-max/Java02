@@ -1,0 +1,45 @@
+package Atg;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import static org.junit.jupiter.api.Assertions.*;
+
+class ConfiguracionTest {
+
+    @TempDir
+    Path temporal;
+
+    @Test
+    void conservaArgumentosAnterioresYConfiguracionOpcional() throws Exception {
+        var anterior = App.argumentos(new String[] {"datos.txt", "VENTANA"});
+        assertEquals("datos.txt", anterior.getNombreArchivo());
+        assertEquals("TXT", anterior.getTipoArchivo());
+        assertEquals("VENTANA", anterior.getCanalSalida());
+        var sinConfig = App.argumentos(new String[] {"GESTION", "JSON"});
+        assertNull(sinConfig.getNombreArchivo());
+        assertEquals("FORMULARIO", sinConfig.getCanalSalida());
+        var porDefecto = App.argumentos(new String[0]);
+        assertEquals("JSON", porDefecto.getTipoArchivo());
+    }
+
+    @Test
+    void leeArchivoConfigDeFormaOpcional() throws Exception {
+        Path archivo = temporal.resolve("config.json");
+        Files.writeString(archivo, """
+            {"nombreArchivo":"datos.json","tipoArchivo":"JSON","canalSalida":"CONSOLA"}
+            """);
+        var config = App.argumentos(new String[] {"--config", archivo.toString()});
+        assertEquals("datos.json", config.getNombreArchivo());
+        assertEquals("CONSOLA", config.getCanalSalida());
+        Files.writeString(archivo, "{\"tipoArchivo\":\"TXT\",\"canalSalida\":\"FORMULARIO\"}");
+        config = App.argumentos(new String[] {"--config", archivo.toString()});
+        assertNull(config.getNombreArchivo());
+        assertEquals("TXT", config.getTipoArchivo());
+        assertThrows(IllegalArgumentException.class, () -> {
+            Files.writeString(archivo, "{\"tipoArchivo\":12}");
+            App.argumentos(new String[] {"--config", archivo.toString()});
+        });
+    }
+}

@@ -20,4 +20,8 @@ public class ClienteServicio {
     public List<Cliente> getAll() throws Exception {
         return repositorio.getAll();
     }
+
+    public RegistroGestion<Cliente> gestionar() throws Exception {
+        return new RegistroGestion<>(repositorio, Cliente::getIdCliente);
+    }
 }

@@ -4,24 +4,24 @@ import Atg.dominio.Cliente;
 import Atg.dominio.Producto;
 
 import java.awt.Dimension;
-import java.util.List;
+import Atg.aplicacion.RegistroGestion;
 import java.util.function.Consumer;
 import javax.swing.*;
 
 public class VentanaGestion {
 
-    public void mostrar(List<Producto> productos, List<Cliente> clientes) {
+    public void mostrar(RegistroGestion<Producto> productos, RegistroGestion<Cliente> clientes) {
         abrir(pestanas -> {
             pestanas.addTab("Productos", new ProductoFormulario().crear(productos));
             pestanas.addTab("Clientes", new ClienteFormulario().crear(clientes));
         });
     }
 
-    public void mostrarProductos(List<Producto> productos) {
+    public void mostrarProductos(RegistroGestion<Producto> productos) {
         abrir(pestanas -> pestanas.addTab("Productos", new ProductoFormulario().crear(productos)));
     }
 
-    public void mostrarClientes(List<Cliente> clientes) {
+    public void mostrarClientes(RegistroGestion<Cliente> clientes) {
         abrir(pestanas -> pestanas.addTab("Clientes", new ClienteFormulario().crear(clientes)));
     }
 

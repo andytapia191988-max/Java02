@@ -53,4 +53,9 @@ public class ClienteRepositorioJSON implements ClienteRepositorio {
 
         return lista;
     }
+
+    @Override
+    public void guardarTodos(List<Cliente> registros) throws Exception {
+        ArchivoDatos.guardarJSON(nombreArchivo, registros);
+    }
 }
