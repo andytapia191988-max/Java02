@@ -11,10 +11,17 @@ public class ConfiguracionRepositorio {
 
     public Configuracion leer(String archivo) throws Exception {
         JsonObject datos = JsonParser.parseString(Files.readString(Path.of(archivo))).getAsJsonObject();
+        String tipoSalida = texto(datos, "tipoSalida");
+        String canalSalida = texto(datos, "canalSalida");
+        if (tipoSalida != null && canalSalida != null
+                && !tipoSalida.trim().equalsIgnoreCase(canalSalida.trim())) {
+            throw new IllegalArgumentException("tipoSalida y canalSalida no coinciden.");
+        }
         return new Configuracion(
             texto(datos, "nombreArchivo"),
             texto(datos, "tipoArchivo"),
-            texto(datos, "canalSalida")
+            tipoSalida != null ? tipoSalida : canalSalida,
+            texto(datos, "plantillaHTML")
         );
     }
 

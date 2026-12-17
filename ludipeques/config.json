@@ -1,4 +1,6 @@
 {
+    "nombreArchivo": null,
     "tipoArchivo": "JSON",
-    "canalSalida": "FORMULARIO"
+    "tipoSalida": "FORMULARIO",
+    "plantillaHTML": "formatos/plantillaHTML.txt"
 }

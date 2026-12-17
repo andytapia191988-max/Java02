@@ -17,22 +17,6 @@ public class ProductoVentana {
     // Metodos
     public void show(List<Producto> lista) {
 
-        // Configuracion de las columnas
-        String[] columnas = {
-            "ID",
-            "Nombre",
-            "Descripcion",
-            "Precio",
-            "Cantidad"
-        };
-
-        // Presentacion de los productos
-        ventana.show(columnas, lista, producto -> new Object[] {
-            producto.getIdProducto(),
-            producto.getNombre(),
-            producto.getDescripcion(),
-            producto.getPrecio(),
-            producto.getCantidad()
-        });
+        ventana.show(ProductoTabla.columnas(), lista, ProductoTabla::fila);
     }
 }

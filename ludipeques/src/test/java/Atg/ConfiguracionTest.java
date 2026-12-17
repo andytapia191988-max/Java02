@@ -25,6 +25,27 @@ class ConfiguracionTest {
     }
 
     @Test
+    void admiteTipoSalidaYPlantillaHTML() throws Exception {
+        Path archivo = temporal.resolve("config.json");
+        Files.writeString(archivo, """
+            {"nombreArchivo":"datos/datos.txt","tipoArchivo":"TXT",
+             "tipoSalida":"HTML","plantillaHTML":"formatos/plantillaHTML.txt"}
+            """);
+        var config = App.argumentos(new String[] {"--config", archivo.toString()});
+        assertEquals("datos/datos.txt", config.getNombreArchivo());
+        assertEquals("HTML", config.getTipoSalida());
+        assertEquals("formatos/plantillaHTML.txt", config.getPlantillaHTML());
+        var directo = App.argumentos(new String[] {"HTML", "JSON"});
+        assertEquals("HTML", directo.getTipoSalida());
+        assertNull(directo.getNombreArchivo());
+        Files.writeString(archivo, """
+            {"tipoSalida":"HTML","canalSalida":"CONSOLA"}
+            """);
+        assertThrows(IllegalArgumentException.class,
+            () -> App.argumentos(new String[] {"--config", archivo.toString()}));
+    }
+
+    @Test
     void leeArchivoConfigDeFormaOpcional() throws Exception {
         Path archivo = temporal.resolve("config.json");
         Files.writeString(archivo, """

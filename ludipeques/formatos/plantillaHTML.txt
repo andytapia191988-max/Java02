@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{TITULO}}</title>
+    <style>
+        body { font-family: Arial, sans-serif; color: #000; background: #fff; margin: 2rem; }
+        h1 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #000; padding: 0.6rem; text-align: left; }
+        th { background: #eee; }
+        .tabla { overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>{{TITULO}}</h1>
+    <p>Total de registros: {{TOTAL}}</p>
+    <div class="tabla">
+        <table>
+            <thead><tr>{{CABECERAS}}</tr></thead>
+            <tbody>{{FILAS}}</tbody>
+        </table>
+    </div>
+</body>
+</html>

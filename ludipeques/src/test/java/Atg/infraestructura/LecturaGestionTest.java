@@ -12,9 +12,9 @@ class LecturaGestionTest {
         for (String formato : new String[] {"TXT", "JSON"}) {
             String extension = formato.toLowerCase(java.util.Locale.ROOT);
             var productos = new ProductoServicio(
-                ProductoRepositorioFabrica.crear("datos." + extension, formato)).getAll();
+                ProductoRepositorioFabrica.crear("src/test/resources/datos/datos." + extension, formato)).getAll();
             var clientes = new ClienteServicio(
-                ClienteRepositorioFabrica.crear("clientes." + extension, formato)).getAll();
+                ClienteRepositorioFabrica.crear("src/test/resources/datos/clientes." + extension, formato)).getAll();
             assertEquals(5, productos.size());
             assertEquals(10, clientes.size());
             assertEquals("0000000001", clientes.get(0).getCedula());

@@ -17,25 +17,6 @@ public class ClienteVentana {
     // Metodos
     public void show(List<Cliente> lista) {
 
-        // Configuracion de las columnas
-        String[] columnas = {
-            "ID",
-            "Cedula",
-            "Nombre",
-            "Telefono",
-            "Email",
-            "Direccion"
-        };
-
-        // Presentacion de los clientes
-        ventana.show(columnas, lista, cliente -> new Object[] {
-            cliente.getIdCliente(),
-            cliente.getCedula(),
-            cliente.getNombre(),
-            cliente.getTelefono(),
-            cliente.getEmail(),
-            cliente.getDireccion()
-        });
+        ventana.show(ClienteTabla.columnas(), lista, ClienteTabla::fila);
     }
 }
-

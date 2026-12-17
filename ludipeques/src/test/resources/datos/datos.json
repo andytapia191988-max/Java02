@@ -1,0 +1,32 @@
+[
+    {
+        "nombre": "Piscina cuadrada",
+        "descripcion": "1.5 m por lado",
+        "precio": 199.00,
+        "cantidad": 5
+    },
+    {
+        "nombre": "Piscina redonda",
+        "descripcion": "1.40 m de diametro",
+        "precio": 199.00,
+        "cantidad": 5
+    },
+    {
+        "nombre": "Piscina esquinera",
+        "descripcion": "1.5 m de perimetro",
+        "precio": 199.00,
+        "cantidad": 5
+    },
+    {
+        "nombre": "Guaguapiscina",
+        "descripcion": "1 m x 1 m",
+        "precio": 99.00,
+        "cantidad": 5
+    },
+    {
+        "nombre": "Megapiscina",
+        "descripcion": "1.50 m x 2 m",
+        "precio": 299.00,
+        "cantidad": 5
+    }
+]

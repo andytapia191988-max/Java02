@@ -28,7 +28,7 @@ class RegistroGestionTest {
     @Test
     void guardaActualizaYBorraProductosEnAmbosFormatos() throws Exception {
         for (String formato : List.of("TXT", "JSON")) {
-            Path origen = Path.of("datos." + formato.toLowerCase(java.util.Locale.ROOT));
+            Path origen = Path.of("src/test/resources/datos/datos." + formato.toLowerCase(java.util.Locale.ROOT));
             Path copia = temporal.resolve(origen.getFileName());
             String contenidoInicial = Files.readString(origen);
             Files.copy(origen, copia);
@@ -57,7 +57,7 @@ class RegistroGestionTest {
     @Test
     void conservaIdentificadoresYDatosDeClientesEnAmbosFormatos() throws Exception {
         for (String formato : List.of("TXT", "JSON")) {
-            Path origen = Path.of("clientes." + formato.toLowerCase(java.util.Locale.ROOT));
+            Path origen = Path.of("src/test/resources/datos/clientes." + formato.toLowerCase(java.util.Locale.ROOT));
             Path copia = temporal.resolve(origen.getFileName());
             Files.copy(origen, copia);
             var repo = ClienteRepositorioFabrica.crear(copia.toString(), formato);
@@ -94,7 +94,7 @@ class RegistroGestionTest {
     @Test
     void rechazaSeparadorTxtSinModificarArchivo() throws Exception {
         Path copia = temporal.resolve("datos.txt");
-        Files.copy(Path.of("datos.txt"), copia);
+        Files.copy(Path.of("src/test/resources/datos/datos.txt"), copia);
         String antes = Files.readString(copia);
         var repo = ProductoRepositorioFabrica.crear(copia.toString(), "TXT");
         var gestion = new RegistroGestion<>(repo, Producto::getIdProducto);

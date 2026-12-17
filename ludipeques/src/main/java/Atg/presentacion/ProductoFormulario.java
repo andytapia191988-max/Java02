@@ -8,10 +8,10 @@ import javax.swing.JPanel;
 public class ProductoFormulario {
 
     public JPanel crear(RegistroGestion<Producto> registro) {
-        String[] columnas = {"ID", "Nombre", "Descripcion", "Precio", "Cantidad"};
+        String[] columnas = ProductoTabla.columnas();
 
         return new PanelFormulario<>("producto", columnas, registro,
-            this::construir, this::convertir);
+            this::construir, ProductoTabla::fila);
     }
 
     private Producto construir(String[] valores) {
@@ -22,15 +22,5 @@ public class ProductoFormulario {
             ValidacionFormulario.precio(valores[3]),
             ValidacionFormulario.enteroNoNegativo(valores[4], "Cantidad")
         );
-    }
-
-    private Object[] convertir(Producto producto) {
-        return new Object[] {
-            producto.getIdProducto(),
-            producto.getNombre(),
-            producto.getDescripcion(),
-            producto.getPrecio().toPlainString(),
-            producto.getCantidad()
-        };
     }
 }

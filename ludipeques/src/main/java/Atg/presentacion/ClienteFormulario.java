@@ -8,10 +8,10 @@ import javax.swing.JPanel;
 public class ClienteFormulario {
 
     public JPanel crear(RegistroGestion<Cliente> registro) {
-        String[] columnas = {"ID", "Cedula", "Nombre", "Telefono", "Email", "Direccion"};
+        String[] columnas = ClienteTabla.columnas();
 
         return new PanelFormulario<>("cliente", columnas, registro,
-            this::construir, this::convertir);
+            this::construir, ClienteTabla::fila);
     }
 
     private Cliente construir(String[] valores) {
@@ -23,16 +23,5 @@ public class ClienteFormulario {
             ValidacionFormulario.email(valores[4]),
             ValidacionFormulario.obligatorio(valores[5], "la direccion")
         );
-    }
-
-    private Object[] convertir(Cliente cliente) {
-        return new Object[] {
-            cliente.getIdCliente(),
-            cliente.getCedula(),
-            cliente.getNombre(),
-            cliente.getTelefono(),
-            cliente.getEmail(),
-            cliente.getDireccion()
-        };
     }
 }

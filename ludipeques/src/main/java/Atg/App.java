@@ -10,6 +10,8 @@ import Atg.infraestructura.ClienteRepositorioFabrica;
 import Atg.infraestructura.ProductoRepositorioFabrica;
 import Atg.infraestructura.ConfiguracionRepositorio;
 import Atg.presentacion.ClienteConsola;
+import Atg.presentacion.ClienteHTML;
+import Atg.presentacion.ProductoHTML;
 import Atg.presentacion.ProductoConsola;
 import Atg.presentacion.ClienteVentana;
 import Atg.presentacion.ProductoVentana;
@@ -22,12 +24,15 @@ public class App {
         String archivo = config.getNombreArchivo();
         if (archivo != null && archivo.isBlank()) archivo = null;
         String formato = normalizar(config.getTipoArchivo(), archivo == null ? "JSON" : extension(archivo));
-        String canal = normalizar(config.getCanalSalida(), "FORMULARIO");
+        String canal = normalizar(config.getTipoSalida(), "FORMULARIO");
+
+        Path plantilla = Path.of(config.getPlantillaHTML() == null || config.getPlantillaHTML().isBlank()
+            ? "formatos/plantillaHTML.txt" : config.getPlantillaHTML());
 
         if (!formato.equals("TXT") && !formato.equals("JSON")) {
             throw new IllegalArgumentException("Formato no contemplado: " + formato);
         }
-        if (!canal.equals("FORMULARIO") && !canal.equals("VENTANA") && !canal.equals("CONSOLA")) {
+        if (!canal.equals("FORMULARIO") && !canal.equals("VENTANA") && !canal.equals("CONSOLA") && !canal.equals("HTML")) {
             throw new IllegalArgumentException("Canal no contemplado: " + canal);
         }
         if (archivo == null || archivo.isBlank()) {
@@ -38,8 +43,8 @@ public class App {
             if (canal.equals("FORMULARIO")) {
                 new VentanaGestion().mostrar(productos.gestionar(), clientes.gestionar());
             } else {
-                mostrarProductos(productos, canal);
-                mostrarClientes(clientes, canal);
+                mostrarProductos(productos, canal, plantilla);
+                mostrarClientes(clientes, canal, plantilla);
             }
         } else {
             if (!formato.equals(extension(archivo))) {
@@ -48,8 +53,8 @@ public class App {
             String nombre = Path.of(archivo).getFileName().toString();
             String entidad = nombre.substring(0, nombre.lastIndexOf(".")).toLowerCase(Locale.ROOT);
             switch (entidad) {
-                case "datos" -> mostrarProductos(productoServicio(archivo, formato), canal);
-                case "clientes" -> mostrarClientes(clienteServicio(archivo, formato), canal);
+                case "datos" -> mostrarProductos(productoServicio(archivo, formato), canal, plantilla);
+                case "clientes" -> mostrarClientes(clienteServicio(archivo, formato), canal, plantilla);
                 default -> throw new IllegalArgumentException("Entidad no contemplada: " + entidad);
             }
         }
@@ -66,8 +71,9 @@ public class App {
         if (args[0].equalsIgnoreCase("--config")) {
             return new ConfiguracionRepositorio().leer(args.length == 2 ? args[1] : "config.json");
         }
-        if (args[0].equalsIgnoreCase("GESTION")) {
-            return new Configuracion(null, args.length == 2 ? args[1] : "JSON", "FORMULARIO");
+        if (args[0].equalsIgnoreCase("GESTION") || args[0].equalsIgnoreCase("HTML")) {
+            String salida = args[0].equalsIgnoreCase("GESTION") ? "FORMULARIO" : "HTML";
+            return new Configuracion(null, args.length == 2 ? args[1] : "JSON", salida);
         }
         if (args[0].equalsIgnoreCase("config.json") && args.length == 1) {
             return new ConfiguracionRepositorio().leer(args[0]);
@@ -91,26 +97,34 @@ public class App {
     }
 
     private static ProductoServicio productoServicio(String archivo, String formato) {
-        return new ProductoServicio(ProductoRepositorioFabrica.crear(archivo, formato));
+        return new ProductoServicio(ProductoRepositorioFabrica.crear(rutaDatos(archivo), formato));
     }
 
     private static ClienteServicio clienteServicio(String archivo, String formato) {
-        return new ClienteServicio(ClienteRepositorioFabrica.crear(archivo, formato));
+        return new ClienteServicio(ClienteRepositorioFabrica.crear(rutaDatos(archivo), formato));
     }
 
-    private static void mostrarProductos(ProductoServicio servicio, String canal) throws Exception {
+    // Permite conservar los comandos anteriores, aunque los datos esten en una carpeta.
+    private static String rutaDatos(String archivo) {
+        Path ruta = Path.of(archivo);
+        return ruta.getParent() == null ? Path.of("datos").resolve(ruta).toString() : archivo;
+    }
+
+    private static void mostrarProductos(ProductoServicio servicio, String canal, Path plantilla) throws Exception {
         switch (canal) {
             case "FORMULARIO" -> new VentanaGestion().mostrarProductos(servicio.gestionar());
             case "VENTANA" -> new ProductoVentana("LudiPeques - Productos", 900, 500).show(servicio.getAll());
             case "CONSOLA" -> new ProductoConsola().show(servicio.getAll());
+            case "HTML" -> System.out.println("HTML generado: " + new ProductoHTML().show(servicio.getAll(), plantilla));
         }
     }
 
-    private static void mostrarClientes(ClienteServicio servicio, String canal) throws Exception {
+    private static void mostrarClientes(ClienteServicio servicio, String canal, Path plantilla) throws Exception {
         switch (canal) {
             case "FORMULARIO" -> new VentanaGestion().mostrarClientes(servicio.gestionar());
             case "VENTANA" -> new ClienteVentana("LudiPeques - Clientes", 1100, 500).show(servicio.getAll());
             case "CONSOLA" -> new ClienteConsola().show(servicio.getAll());
+            case "HTML" -> System.out.println("HTML generado: " + new ClienteHTML().show(servicio.getAll(), plantilla));
         }
     }
 }
