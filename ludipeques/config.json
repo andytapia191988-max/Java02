@@ -1,7 +1,7 @@
 {
     "nombreArchivo": null,
     "tipoEntrada": "DB",
-    "tipoSalida": "VENTANA",
+    "tipoSalida": "FORMULARIO",
     "plantillaHTML": "formatos/plantillaHTML.txt",
     "DBUrl": "jdbc:mysql://localhost:3308/ludipequesdb",
     "DBUser": "admin",
