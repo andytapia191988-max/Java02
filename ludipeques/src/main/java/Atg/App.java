@@ -23,29 +23,28 @@ public class App {
         Configuracion config = argumentos(args);
         String archivo = config.getNombreArchivo();
         if (archivo != null && archivo.isBlank()) archivo = null;
-        String formato = normalizar(config.getTipoArchivo(), archivo == null ? "JSON" : extension(archivo));
+        String formato = normalizar(config.getTipoEntrada(), archivo == null ? "JSON" : extension(archivo));
         String canal = normalizar(config.getTipoSalida(), "FORMULARIO");
 
         Path plantilla = Path.of(config.getPlantillaHTML() == null || config.getPlantillaHTML().isBlank()
             ? "formatos/plantillaHTML.txt" : config.getPlantillaHTML());
 
-        if (!formato.equals("TXT") && !formato.equals("JSON")) {
-            throw new IllegalArgumentException("Formato no contemplado: " + formato);
+        if (!formato.equals("TXT") && !formato.equals("JSON") && !formato.equals("DB")) {
+            throw new IllegalArgumentException("Tipo de entrada no contemplado: " + formato);
         }
         if (!canal.equals("FORMULARIO") && !canal.equals("VENTANA") && !canal.equals("CONSOLA") && !canal.equals("HTML")) {
             throw new IllegalArgumentException("Canal no contemplado: " + canal);
         }
-        if (archivo == null || archivo.isBlank()) {
+        if (formato.equals("DB")) {
+            ProductoServicio productos = new ProductoServicio(ProductoRepositorioFabrica.crear(null, formato, config));
+            ClienteServicio clientes = new ClienteServicio(ClienteRepositorioFabrica.crear(null, formato, config));
+            mostrarAmbos(productos, clientes, canal, plantilla);
+        } else if (archivo == null || archivo.isBlank()) {
             String ext = formato.toLowerCase(Locale.ROOT);
             ProductoServicio productos = productoServicio("datos." + ext, formato);
             ClienteServicio clientes = clienteServicio("clientes." + ext, formato);
 
-            if (canal.equals("FORMULARIO")) {
-                new VentanaGestion().mostrar(productos.gestionar(), clientes.gestionar());
-            } else {
-                mostrarProductos(productos, canal, plantilla);
-                mostrarClientes(clientes, canal, plantilla);
-            }
+            mostrarAmbos(productos, clientes, canal, plantilla);
         } else {
             if (!formato.equals(extension(archivo))) {
                 throw new IllegalArgumentException("El tipoArchivo no coincide con la extension.");
@@ -57,6 +56,16 @@ public class App {
                 case "clientes" -> mostrarClientes(clienteServicio(archivo, formato), canal, plantilla);
                 default -> throw new IllegalArgumentException("Entidad no contemplada: " + entidad);
             }
+        }
+    }
+
+    private static void mostrarAmbos(ProductoServicio productos, ClienteServicio clientes,
+                                    String canal, Path plantilla) throws Exception {
+        if (canal.equals("FORMULARIO")) {
+            new VentanaGestion().mostrar(productos.gestionar(), clientes.gestionar());
+        } else {
+            mostrarProductos(productos, canal, plantilla);
+            mostrarClientes(clientes, canal, plantilla);
         }
     }
 

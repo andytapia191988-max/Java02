@@ -16,6 +16,13 @@
 
   <!-- Bibliotecas externas que necesita el proyecto -->
   <dependencies>
+    <!-- Driver JDBC para MySQL -->
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <version>8.4.0</version>
+    </dependency>
+
     <!-- Gson: convertir objetos Java a JSON y viceversa -->
     <dependency>
       <groupId>com.google.code.gson</groupId>

@@ -11,18 +11,26 @@ public class ConfiguracionRepositorio {
 
     public Configuracion leer(String archivo) throws Exception {
         JsonObject datos = JsonParser.parseString(Files.readString(Path.of(archivo))).getAsJsonObject();
-        String tipoSalida = texto(datos, "tipoSalida");
-        String canalSalida = texto(datos, "canalSalida");
-        if (tipoSalida != null && canalSalida != null
-                && !tipoSalida.trim().equalsIgnoreCase(canalSalida.trim())) {
-            throw new IllegalArgumentException("tipoSalida y canalSalida no coinciden.");
-        }
+        String tipoEntrada = compatible(datos, "tipoEntrada", "tipoArchivo");
+        String tipoSalida = compatible(datos, "tipoSalida", "canalSalida");
         return new Configuracion(
             texto(datos, "nombreArchivo"),
-            texto(datos, "tipoArchivo"),
-            tipoSalida != null ? tipoSalida : canalSalida,
-            texto(datos, "plantillaHTML")
+            tipoEntrada,
+            tipoSalida,
+            texto(datos, "plantillaHTML"),
+            texto(datos, "DBUrl"),
+            texto(datos, "DBUser"),
+            texto(datos, "DBPassword")
         );
+    }
+
+    private String compatible(JsonObject datos, String actual, String anterior) {
+        String nuevo = texto(datos, actual);
+        String previo = texto(datos, anterior);
+        if (nuevo != null && previo != null && !nuevo.trim().equalsIgnoreCase(previo.trim())) {
+            throw new IllegalArgumentException(actual + " y " + anterior + " no coinciden.");
+        }
+        return nuevo != null ? nuevo : previo;
     }
 
     private String texto(JsonObject datos, String clave) {

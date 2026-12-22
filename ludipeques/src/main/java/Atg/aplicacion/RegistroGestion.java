@@ -73,7 +73,7 @@ public class RegistroGestion<T> {
         } catch (IllegalArgumentException error) {
             throw error;
         } catch (Exception error) {
-            throw new IllegalStateException("No se pudo guardar el archivo: " + error.getMessage(), error);
+            throw new IllegalStateException("No se pudieron guardar los registros: " + error.getMessage(), error);
         }
 
         // Actualizar la lista visible solamente despues del guardado correcto.

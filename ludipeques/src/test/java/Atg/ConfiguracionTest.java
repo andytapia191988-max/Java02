@@ -12,6 +12,31 @@ class ConfiguracionTest {
     Path temporal;
 
     @Test
+    void admiteEntradaDBYSeleccionaLosRepositorios() throws Exception {
+        Path archivo = temporal.resolve("config-db.json");
+        Files.writeString(archivo, """
+            {"tipoEntrada":"DB","tipoSalida":"VENTANA",
+             "DBUrl":"jdbc:mysql://localhost:3308/ludipequesdb",
+             "DBUser":"prueba","DBPassword":"prueba"}
+            """);
+        var config = App.argumentos(new String[] {"--config", archivo.toString()});
+        assertEquals("DB", config.getTipoEntrada());
+        assertEquals("VENTANA", config.getTipoSalida());
+        assertEquals("jdbc:mysql://localhost:3308/ludipequesdb", config.getDBUrl());
+        assertInstanceOf(Atg.infraestructura.ProductoRepositorioDB.class,
+            Atg.infraestructura.ProductoRepositorioFabrica.crear(null, "DB", config));
+        assertInstanceOf(Atg.infraestructura.ClienteRepositorioDB.class,
+            Atg.infraestructura.ClienteRepositorioFabrica.crear(null, "DB", config));
+        assertThrows(IllegalArgumentException.class,
+            () -> Atg.infraestructura.ProductoRepositorioFabrica.crear(null, "DB"));
+        Files.writeString(archivo, """
+            {"tipoEntrada":"DB","tipoArchivo":"TXT"}
+            """);
+        assertThrows(IllegalArgumentException.class,
+            () -> App.argumentos(new String[] {"--config", archivo.toString()}));
+    }
+
+    @Test
     void conservaArgumentosAnterioresYConfiguracionOpcional() throws Exception {
         var anterior = App.argumentos(new String[] {"datos.txt", "VENTANA"});
         assertEquals("datos.txt", anterior.getNombreArchivo());

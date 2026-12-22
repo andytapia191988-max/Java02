@@ -1,6 +1,9 @@
 {
     "nombreArchivo": null,
-    "tipoArchivo": "JSON",
-    "tipoSalida": "FORMULARIO",
-    "plantillaHTML": "formatos/plantillaHTML.txt"
+    "tipoEntrada": "DB",
+    "tipoSalida": "VENTANA",
+    "plantillaHTML": "formatos/plantillaHTML.txt",
+    "DBUrl": "jdbc:mysql://localhost:3308/ludipequesdb",
+    "DBUser": "admin",
+    "DBPassword": "admin"
 }

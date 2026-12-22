@@ -1,24 +1,20 @@
 package Atg.infraestructura;
 
+import Atg.dominio.Configuracion;
+
 public class ClienteRepositorioFabrica {
 
-    // Metodos
-    public static ClienteRepositorio crear(
-        String nombreArchivo,
-        String tipoArchivo)
-    {
-        return switch (tipoArchivo) {
+    public static ClienteRepositorio crear(String nombreArchivo, String tipoArchivo) {
+        return crear(nombreArchivo, tipoArchivo, null);
+    }
 
-            case "TXT" ->
-                new ClienteRepositorioTXT(nombreArchivo);
-
-            case "JSON" ->
-                new ClienteRepositorioJSON(nombreArchivo);
-
-            default ->
-                throw new IllegalArgumentException(
-                    "Tipo de archivo no contemplado: " + tipoArchivo
-                );
+    public static ClienteRepositorio crear(String nombreArchivo, String tipoEntrada,
+                                            Configuracion config) {
+        return switch (tipoEntrada) {
+            case "TXT" -> new ClienteRepositorioTXT(nombreArchivo);
+            case "JSON" -> new ClienteRepositorioJSON(nombreArchivo);
+            case "DB" -> new ClienteRepositorioDB(new ConexionDB(config));
+            default -> throw new IllegalArgumentException("Tipo de entrada no contemplado: " + tipoEntrada);
         };
     }
 }
