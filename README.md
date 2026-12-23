@@ -41,7 +41,14 @@ mvn exec:java
 
 La configuración predeterminada se lee de config.json: DB, FORMULARIO,
 MySQL en localhost:3308 y base ludipequesdb. Si la base se crea por primera vez,
-se debe restaurar el respaldo según [las instrucciones de MySQL](ludipeques/INSTRUCCIONES_MySQL.md).
+se debe restaurar el respaldo. Desde la carpeta ludipeques, con Docker en ejecucion:
+
+```cmd
+docker cp datos\docker\respaldoludipequesdb.sql docker-mysql-1:/tmp/respaldoludipequesdb.sql
+docker exec -it docker-mysql-1 bash -c "mysql -u root -p ludipequesdb < /tmp/respaldoludipequesdb.sql"
+```
+
+La restauracion reemplaza las tablas del respaldo; usarla al inicializar una base vacia.
 
 Para consultar o practicar con los archivos de los ejercicios anteriores:
 
