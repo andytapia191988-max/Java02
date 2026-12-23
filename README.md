@@ -69,8 +69,12 @@ mvn -q exec:java -Dexec.args="clientes.json VENTANA"
 
 Cerrar cada ventana antes de ejecutar el siguiente comando. Se esperan cinco productos o diez clientes, según el archivo seleccionado.
 
-## Alcance actual
+## Avance académico
 
-Las tablas Swing son de consulta (no editables). Los avances posteriores del proyecto se encuentran en la rama [`formularios-swing`](https://github.com/andytapia191988-max/Java02/tree/formularios-swing).
+La rama principal presenta la etapa de consulta de productos y clientes mediante archivos TXT y JSON, consola y tablas de Java Swing.
+
+El [avance de formularios e integración con MySQL](https://github.com/andytapia191988-max/Java02/tree/formularios-swing) se encuentra en la rama `formularios-swing`.
+
+## Control de versiones
 
 Los archivos compilados, las dependencias JAR locales y la carpeta `target/` se excluyen mediante `.gitignore`.
