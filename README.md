@@ -71,6 +71,6 @@ Cerrar cada ventana antes de ejecutar el siguiente comando. Se esperan cinco pro
 
 ## Alcance actual
 
-Las tablas Swing son de consulta (no editables). La presentación HTML, los formularios con operaciones de registro, actualización y eliminación (CRUD completo), la integración de la configuración externa y la persistencia en base de datos quedan pendientes. JUnit está configurado, pero aún no se incluyen pruebas unitarias automatizadas.
+Las tablas Swing son de consulta (no editables). Los avances posteriores del proyecto se encuentran en la rama [`formularios-swing`](https://github.com/andytapia191988-max/Java02/tree/formularios-swing).
 
 Los archivos compilados, las dependencias JAR locales y la carpeta `target/` se excluyen mediante `.gitignore`.
