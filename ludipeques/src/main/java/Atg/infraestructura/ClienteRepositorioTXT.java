@@ -8,7 +8,7 @@ import java.util.List;
 
 import Atg.dominio.Cliente;
 
-public class ClienteRepositorioTXT implements ClienteRepositorio {
+public class ClienteRepositorioTXT extends RepositorioArchivo<Cliente> implements ClienteRepositorio {
 
     // Atributos
     private String nombreArchivo;
@@ -51,7 +51,7 @@ public class ClienteRepositorioTXT implements ClienteRepositorio {
     }
 
     @Override
-    public void guardarTodos(List<Cliente> registros) throws Exception {
+    protected void guardarTodos(List<Cliente> registros) throws Exception {
         List<String> filas = new ArrayList<>();
         for (Cliente cliente : registros) {
             filas.add(ArchivoDatos.filaTXT(

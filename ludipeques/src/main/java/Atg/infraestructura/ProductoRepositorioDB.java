@@ -9,9 +9,7 @@ public class ProductoRepositorioDB extends RepositorioDB<Producto> implements Pr
 
     private static final String GUARDAR = """
         INSERT INTO producto (idProducto, nombre, descripcion, precio, cantidad)
-        VALUES (?, ?, ?, ?, ?) AS nuevo
-        ON DUPLICATE KEY UPDATE nombre = nuevo.nombre, descripcion = nuevo.descripcion,
-        precio = nuevo.precio, cantidad = nuevo.cantidad
+        VALUES (?, ?, ?, ?, ?)
         """;
 
     public ProductoRepositorioDB(ConexionDB conexion) {

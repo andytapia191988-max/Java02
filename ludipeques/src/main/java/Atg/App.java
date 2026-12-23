@@ -75,7 +75,7 @@ public class App {
             throw new IllegalArgumentException("Ingrese como maximo dos argumentos.");
         }
         if (args.length == 0) {
-            return new Configuracion(null, "JSON", "FORMULARIO");
+            return new ConfiguracionRepositorio().leer("config.json");
         }
         if (args[0].equalsIgnoreCase("--config")) {
             return new ConfiguracionRepositorio().leer(args.length == 2 ? args[1] : "config.json");

@@ -3,3 +3,4 @@ Piscina redonda;1.40 m de diametro;199.00;5
 Piscina esquinera;1.5 m de perimetro;199.00;5
 Guaguapiscina;1 m x 1 m;99.00;5
 Megapiscina;1.50 m x 2 m;299.00;5
+Colchoneta Estándar;2m de largo x 1m de ancho x 10cm de espesor;85.00;3

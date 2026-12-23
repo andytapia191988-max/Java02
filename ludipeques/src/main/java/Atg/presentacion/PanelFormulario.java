@@ -116,10 +116,11 @@ public class PanelFormulario<T> extends JPanel {
 
     private JPanel crearBotones() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 8));
-        agregarBoton(panel, "Nuevo", this::nuevo);
-        agregarBoton(panel, "Consultar", this::consultar);
         agregarBoton(panel, "Grabar", this::grabar);
-        agregarBoton(panel, "Borrar", this::borrar);
+        JButton borrar = new JButton("Borrar");
+        borrar.setEnabled(false);
+        borrar.setToolTipText("Pendiente de implementacion");
+        panel.add(borrar);
         return panel;
     }
 
@@ -166,16 +167,6 @@ public class PanelFormulario<T> extends JPanel {
         informar("Nuevo registro");
     }
 
-    private void consultar() {
-        int id = leerId();
-        T encontrado = registro.consultar(id)
-            .orElseThrow(() -> new IllegalArgumentException("No existe el ID " + id + "."));
-
-        llenarCampos(encontrado);
-        seleccionarId(id);
-        informar("Registro encontrado");
-    }
-
     private void grabar() {
         String[] valores = new String[campos.length];
         for (int i = 0; i < campos.length; i++) {
@@ -184,36 +175,11 @@ public class PanelFormulario<T> extends JPanel {
 
         int id = leerId();
         T elemento = construir.apply(valores);
-        boolean existe = registro.consultar(id).isPresent();
-
-        if (existe && JOptionPane.showConfirmDialog(this,
-                "Actualizar el registro " + id + "?", "Confirmar",
-                JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
-            return;
-        }
-
         registro.grabar(elemento);
         actualizarTabla();
         seleccionarId(id);
         llenarCampos(elemento);
-        informar(existe ? "Registro actualizado y guardado" : "Registro agregado y guardado");
-    }
-
-    private void borrar() {
-        int id = leerId();
-        if (registro.consultar(id).isEmpty()) {
-            throw new IllegalArgumentException("No existe el ID " + id + ".");
-        }
-
-        if (JOptionPane.showConfirmDialog(this, "Borrar el registro " + id + "?",
-                "Confirmar", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
-            return;
-        }
-
-        registro.borrar(id);
-        actualizarTabla();
-        nuevo();
-        informar("Registro eliminado del archivo");
+        informar("Registro agregado y guardado");
     }
 
     private void seleccionarId(int id) {
@@ -229,6 +195,6 @@ public class PanelFormulario<T> extends JPanel {
 
     private void informar(String mensaje) {
         estado.setText(mensaje + " | Total: " + registro.getAll().size()
-            + " | Archivo de datos");
+            + " | " + registro.origen());
     }
 }

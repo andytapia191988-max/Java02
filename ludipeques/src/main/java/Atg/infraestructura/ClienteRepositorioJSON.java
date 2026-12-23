@@ -13,7 +13,7 @@ import com.google.gson.JsonParser;
 
 import Atg.dominio.Cliente;
 
-public class ClienteRepositorioJSON implements ClienteRepositorio {
+public class ClienteRepositorioJSON extends RepositorioArchivo<Cliente> implements ClienteRepositorio {
 
     // Atributos
     private String nombreArchivo;
@@ -55,7 +55,7 @@ public class ClienteRepositorioJSON implements ClienteRepositorio {
     }
 
     @Override
-    public void guardarTodos(List<Cliente> registros) throws Exception {
+    protected void guardarTodos(List<Cliente> registros) throws Exception {
         ArchivoDatos.guardarJSON(nombreArchivo, registros);
     }
 }

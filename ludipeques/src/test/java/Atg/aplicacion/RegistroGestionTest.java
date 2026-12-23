@@ -26,7 +26,7 @@ class RegistroGestionTest {
     }
 
     @Test
-    void guardaActualizaYBorraProductosEnAmbosFormatos() throws Exception {
+    void guardaProductosYRechazaIdsRepetidosEnAmbosFormatos() throws Exception {
         for (String formato : List.of("TXT", "JSON")) {
             Path origen = Path.of("src/test/resources/datos/datos." + formato.toLowerCase(java.util.Locale.ROOT));
             Path copia = temporal.resolve(origen.getFileName());
@@ -41,15 +41,13 @@ class RegistroGestionTest {
             gestion.grabar(producto(6, "Colchoneta"));
             var reabierto = new RegistroGestion<>(repo, Producto::getIdProducto);
             assertEquals("Colchoneta", reabierto.consultar(6).orElseThrow().getNombre());
-            reabierto.grabar(producto(6, "Viga"));
-            assertEquals("Viga", repo.getAll().get(5).getNombre());
-            assertTrue(reabierto.borrar(1));
+            assertThrows(IllegalArgumentException.class, () -> reabierto.grabar(producto(6, "Viga")));
 
             var finalizado = new RegistroGestion<>(repo, Producto::getIdProducto);
-            assertTrue(finalizado.consultar(1).isEmpty());
+            assertTrue(finalizado.consultar(1).isPresent());
             assertEquals("Piscina redonda", finalizado.consultar(2).orElseThrow().getNombre());
-            assertEquals("Viga", finalizado.consultar(6).orElseThrow().getNombre());
-            assertEquals(5, finalizado.getAll().size());
+            assertEquals("Colchoneta", finalizado.consultar(6).orElseThrow().getNombre());
+            assertEquals(6, finalizado.getAll().size());
             assertEquals(contenidoInicial, Files.readString(origen));
         }
     }
@@ -69,8 +67,7 @@ class RegistroGestionTest {
             assertEquals(11, reabierto.getAll().size());
             assertEquals("0000000011", reabierto.consultar(11).orElseThrow().getCedula());
             assertEquals("0900000011", reabierto.consultar(11).orElseThrow().getTelefono());
-            assertTrue(reabierto.borrar(11));
-            assertEquals(10, repo.getAll().size());
+            assertEquals(11, repo.getAll().size());
         }
     }
 
@@ -78,7 +75,7 @@ class RegistroGestionTest {
     void conservaTablaSiFallaElGuardado() throws Exception {
         Repositorio<Producto> repo = new Repositorio<>() {
             public List<Producto> getAll() { return List.of(producto(1, "A")); }
-            public void guardarTodos(List<Producto> registros) throws IOException {
+            public void insertar(Producto registro) throws IOException {
                 throw new IOException("Fallo de escritura simulado");
             }
         };
@@ -87,7 +84,7 @@ class RegistroGestionTest {
         assertThrows(IllegalStateException.class, () -> gestion.grabar(producto(2, "B")));
         assertEquals(1, gestion.getAll().size());
         assertEquals("A", gestion.consultar(1).orElseThrow().getNombre());
-        assertThrows(IllegalStateException.class, () -> gestion.borrar(1));
+
         assertEquals(1, gestion.getAll().size());
     }
 

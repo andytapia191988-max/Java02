@@ -9,7 +9,7 @@ import java.util.List;
 
 import Atg.dominio.Producto;
 
-public class ProductoRepositorioTXT implements ProductoRepositorio {
+public class ProductoRepositorioTXT extends RepositorioArchivo<Producto> implements ProductoRepositorio {
 
     // Atributos
     private String nombreArchivo;
@@ -62,7 +62,7 @@ public class ProductoRepositorioTXT implements ProductoRepositorio {
     }
 
     @Override
-    public void guardarTodos(List<Producto> registros) throws Exception {
+    protected void guardarTodos(List<Producto> registros) throws Exception {
         List<String> filas = new ArrayList<>();
         for (Producto producto : registros) {
             filas.add(ArchivoDatos.filaTXT(

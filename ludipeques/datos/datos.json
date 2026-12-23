@@ -1,32 +1,44 @@
 [
-    {
-        "nombre": "Piscina cuadrada",
-        "descripcion": "1.5 m por lado",
-        "precio": 199.00,
-        "cantidad": 5
-    },
-    {
-        "nombre": "Piscina redonda",
-        "descripcion": "1.40 m de diametro",
-        "precio": 199.00,
-        "cantidad": 5
-    },
-    {
-        "nombre": "Piscina esquinera",
-        "descripcion": "1.5 m de perimetro",
-        "precio": 199.00,
-        "cantidad": 5
-    },
-    {
-        "nombre": "Guaguapiscina",
-        "descripcion": "1 m x 1 m",
-        "precio": 99.00,
-        "cantidad": 5
-    },
-    {
-        "nombre": "Megapiscina",
-        "descripcion": "1.50 m x 2 m",
-        "precio": 299.00,
-        "cantidad": 5
-    }
+  {
+    "idProducto": 1,
+    "nombre": "Piscina cuadrada",
+    "descripcion": "1.5 m por lado",
+    "precio": 199.00,
+    "cantidad": 5
+  },
+  {
+    "idProducto": 2,
+    "nombre": "Piscina redonda",
+    "descripcion": "1.40 m de diametro",
+    "precio": 199.00,
+    "cantidad": 5
+  },
+  {
+    "idProducto": 3,
+    "nombre": "Piscina esquinera",
+    "descripcion": "1.5 m de perimetro",
+    "precio": 199.00,
+    "cantidad": 5
+  },
+  {
+    "idProducto": 4,
+    "nombre": "Guaguapiscina",
+    "descripcion": "1 m x 1 m",
+    "precio": 99.00,
+    "cantidad": 5
+  },
+  {
+    "idProducto": 5,
+    "nombre": "Megapiscina",
+    "descripcion": "1.50 m x 2 m",
+    "precio": 299.00,
+    "cantidad": 5
+  },
+  {
+    "idProducto": 6,
+    "nombre": "Colchoneta Estándar",
+    "descripcion": "2m de largo x 1m de ancho x 10cm de espesor",
+    "precio": 85.00,
+    "cantidad": 3
+  }
 ]

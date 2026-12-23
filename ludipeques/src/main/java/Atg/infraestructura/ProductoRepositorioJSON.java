@@ -14,7 +14,7 @@ import com.google.gson.JsonParser;
 
 import Atg.dominio.Producto;
 
-public class ProductoRepositorioJSON implements ProductoRepositorio {
+public class ProductoRepositorioJSON extends RepositorioArchivo<Producto> implements ProductoRepositorio {
 
     // Atributos
     private String nombreArchivo;
@@ -66,7 +66,7 @@ public class ProductoRepositorioJSON implements ProductoRepositorio {
     }
 
     @Override
-    public void guardarTodos(List<Producto> registros) throws Exception {
+    protected void guardarTodos(List<Producto> registros) throws Exception {
         ArchivoDatos.guardarJSON(nombreArchivo, registros);
     }
 }

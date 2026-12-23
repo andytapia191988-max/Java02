@@ -51,11 +51,14 @@ class PanelFormularioTest {
             assertEquals("2", campos.get(0).getText());
             assertFalse(tabla.isCellEditable(0, 1));
 
-            campos.get(0).setText("1");
-            botones.stream().filter(b -> b.getText().equals("Consultar")).findFirst().orElseThrow().doClick();
+            var acciones = botones.stream().filter(b -> b.getText() != null && !b.getText().isBlank()).toList();
+            assertEquals(2, acciones.size());
+            assertTrue(acciones.stream().filter(b -> b.getText().equals("Grabar")).findFirst().orElseThrow().isEnabled());
+            assertFalse(acciones.stream().filter(b -> b.getText().equals("Borrar")).findFirst().orElseThrow().isEnabled());
+            tabla.setRowSelectionInterval(0, 0);
             assertEquals("Piscina", campos.get(1).getText());
 
-            botones.stream().filter(b -> b.getText().equals("Nuevo")).findFirst().orElseThrow().doClick();
+            campos.get(0).setText("2");
             campos.get(1).setText("Viga");
             campos.get(2).setText("Kit");
             campos.get(3).setText("25.00");

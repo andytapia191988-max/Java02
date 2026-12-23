@@ -46,7 +46,7 @@ class ConfiguracionTest {
         assertNull(sinConfig.getNombreArchivo());
         assertEquals("FORMULARIO", sinConfig.getCanalSalida());
         var porDefecto = App.argumentos(new String[0]);
-        assertEquals("JSON", porDefecto.getTipoArchivo());
+        assertEquals("DB", porDefecto.getTipoEntrada());
     }
 
     @Test

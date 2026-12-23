@@ -44,40 +44,20 @@ public class RegistroGestion<T> {
     public void grabar(T registro) {
         int id = obtenerId.applyAsInt(registro);
         if (id <= 0) throw new IllegalArgumentException("El ID debe ser mayor que cero.");
-
-        List<T> nuevos = new ArrayList<>(registros);
-        for (int i = 0; i < nuevos.size(); i++) {
-            if (obtenerId.applyAsInt(nuevos.get(i)) == id) {
-                nuevos.set(i, registro);
-                guardar(nuevos);
-                return;
-            }
-        }
-        nuevos.add(registro);
-        guardar(nuevos);
-        ultimoId = Math.max(ultimoId, id);
-    }
-
-    public boolean borrar(int id) {
-        List<T> nuevos = new ArrayList<>(registros);
-        if (!nuevos.removeIf(registro -> obtenerId.applyAsInt(registro) == id)) {
-            return false;
-        }
-        guardar(nuevos);
-        return true;
-    }
-
-    private void guardar(List<T> nuevos) {
+        if (consultar(id).isPresent()) throw new IllegalArgumentException("El ID ya existe: " + id);
         try {
-            repositorio.guardarTodos(nuevos);
+            repositorio.insertar(registro);
         } catch (IllegalArgumentException error) {
             throw error;
         } catch (Exception error) {
-            throw new IllegalStateException("No se pudieron guardar los registros: " + error.getMessage(), error);
+            throw new IllegalStateException("No se pudo guardar el registro: " + error.getMessage(), error);
         }
+        // Actualizar la tabla solo despues de grabar correctamente.
+        registros.add(registro);
+        ultimoId = Math.max(ultimoId, id);
+    }
 
-        // Actualizar la lista visible solamente despues del guardado correcto.
-        registros.clear();
-        registros.addAll(nuevos);
+    public String origen() {
+        return repositorio.origen();
     }
 }

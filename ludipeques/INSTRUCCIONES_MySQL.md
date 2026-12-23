@@ -1,40 +1,60 @@
-# LudiPeques - Integracion MySQL (JDBC)
+# LudiPeques - MySQL y JDBC
 
-## Aplicar la actualizacion
+## Estado de clase
 
-1. Haz una copia de seguridad del proyecto actual C:\Java\Java02\ludipeques.
-2. Extrae este ZIP y copia su contenido dentro de la raiz de ludipeques.
-   Acepta reemplazar los archivos indicados. No se incluyen datos, volumen, clases Producto/Cliente ni pantallas.
-3. En CMD, comprueba que Docker y el contenedor MySQL estan activos:
+- Base de datos: ludipequesdb.
+- Tablas: producto (6 registros) y cliente (10 registros ficticios).
+- Grabar inserta registros nuevos mediante PreparedStatement.
+- Borrar aún no está implementado.
+- La ventana indica Base de datos MySQL cuando se usa JDBC.
 
-   cd /d C:\Java\Java02\ludipeques\datos\docker
-   docker compose up -d
-   docker ps
+## Iniciar y comprobar MySQL
 
-4. La base ludipequesdb debe contener las tablas producto y cliente creadas previamente.
-5. En CMD, compila y ejecuta:
+Desde CMD de Windows, dentro del proyecto:
 
-   cd /d C:\Java\Java02\ludipeques
-   mvn clean install
-   mvn exec:java "-Dexec.args=--config config.json"
+```cmd
+cd datos\docker
+docker compose up -d
+docker ps
+docker exec -it docker-mysql-1 mysql -u root -p ludipequesdb
+```
 
-El archivo config.json selecciona DB y VENTANA, siguiendo la configuracion de clase. Para comprobar primero sin GUI, cambia tipoSalida a CONSOLA. Las opciones de salida son CONSOLA, VENTANA, HTML y FORMULARIO. FORMULARIO permite consultar, agregar, modificar y borrar mediante los repositorios existentes. Los modos TXT y JSON siguen disponibles; cambia tipoEntrada y deja nombreArchivo en null para ambas entidades. Los comandos anteriores tambien se conservan.
+Dentro de MySQL:
 
-La conexion utiliza el puerto 3308 de Windows, que Docker redirige a 3306. Las credenciales incluidas corresponden exclusivamente a la configuracion local del ejercicio; no usarlas en produccion ni publicar credenciales reales en GitHub.
+```sql
+SHOW TABLES;
+SELECT * FROM producto;
+SELECT * FROM cliente;
+```
 
-## Cambios
-- pom.xml: controlador JDBC MySQL Connector/J 8.4.0.
-- config.json y Configuracion: seleccion de entrada y datos de conexion.
-- ConfiguracionRepositorio: lectura de la configuracion DB, conservando tipoArchivo y canalSalida anteriores.
-- ConexionDB: apertura de conexiones JDBC.
-- RepositorioDB: lectura y persistencia transaccional compartida.
-- ProductoRepositorioDB y ClienteRepositorioDB: conversion entre filas SQL y entidades.
-- Fabricas existentes: seleccionan TXT, JSON o DB.
-- App: seleccion de entrada; reutiliza las salidas existentes.
-- RegistroGestion: mensaje de error independiente del tipo de almacenamiento.
+## Ejecutar el formulario
 
-## Verificacion
-Compilacion directa con JDK 17: correcta.
-Pruebas unitarias ejecutadas con JUnit local: 15/15 correctas.
-Maven no pudo ejecutarse en la sesion por permisos de su cache local. No se pudo probar JDBC en vivo porque el controlador MySQL no estaba disponible en dicha sesion. Ejecutar mvn clean install desde tu CMD para completar esa validacion.
-El formulario sigue el modelo de lista de registros del proyecto original, concebido para una sesion de gestion a la vez.
+Desde la carpeta ludipeques:
+
+```cmd
+mvn clean test
+mvn exec:java
+```
+
+La aplicación lee config.json. Docker expone el puerto 3308 de Windows.
+
+## Respaldo y restauración
+
+El respaldo de clase se encuentra en datos/docker/respaldoludipequesdb.sql.
+Para restaurarlo en una base recién creada (la restauración reemplaza el contenido
+de las tablas indicadas en el respaldo), desde ludipeques:
+
+```cmd
+docker cp datos\docker\respaldoludipequesdb.sql docker-mysql-1:/tmp/respaldoludipequesdb.sql
+docker exec -it docker-mysql-1 bash
+```
+
+Dentro del contenedor:
+
+```sh
+mysql -u root -p ludipequesdb < /tmp/respaldoludipequesdb.sql
+exit
+```
+
+Verificar las dos tablas y sus registros con las consultas anteriores.
+La configuración y las credenciales son únicamente para este ejercicio local.

@@ -9,9 +9,7 @@ public class ClienteRepositorioDB extends RepositorioDB<Cliente> implements Clie
 
     private static final String GUARDAR = """
         INSERT INTO cliente (idCliente, cedula, nombre, telefono, email, direccion)
-        VALUES (?, ?, ?, ?, ?, ?) AS nuevo
-        ON DUPLICATE KEY UPDATE cedula = nuevo.cedula, nombre = nuevo.nombre,
-        telefono = nuevo.telefono, email = nuevo.email, direccion = nuevo.direccion
+        VALUES (?, ?, ?, ?, ?, ?)
         """;
 
     public ClienteRepositorioDB(ConexionDB conexion) {
